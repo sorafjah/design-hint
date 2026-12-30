@@ -50,7 +50,7 @@
 [data-m=kakkoii].t .in{font-family:Kaku}
 [data-m=kakkoii].t .h{--hs:21cqw;font:900 var(--hs)/1.06 Kaku;transform:skewX(-9deg);transform-origin:0 100%;letter-spacing:-.03em}
 [data-m=kakkoii].t :is(.d,.b){font-weight:900}
-[data-m=kakkoii].m .mv{animation:tobi 3.4s infinite}[data-m=kakkoii].m .h{animation:tobih 3.4s infinite}
+[data-m=kakkoii].m .mv{animation:tobi 3.4s -.4s infinite}[data-m=kakkoii].m .h{animation:tobih 3.4s -.4s infinite}
 @keyframes tobi{0%{transform:translate(90px,-66px);animation-timing-function:cubic-bezier(.1,.9,.2,1)}8%,96%{transform:none}100%{transform:translate(90px,-66px)}}
 @keyframes tobih{0%,3%{translate:-100cqw 0;animation-timing-function:cubic-bezier(.1,.9,.2,1)}11%,96%{translate:0 0}100%{translate:-100cqw 0}}
 
@@ -66,7 +66,7 @@
 [data-m=koukyuu].f .b{border-radius:0;background:none;color:var(--a);box-shadow:inset 0 0 0 .5cqw var(--a)}
 [data-m=koukyuu].s .tx{top:75cqw;align-items:center;text-align:center;gap:2.6cqw}[data-m=koukyuu].s .l{display:none}[data-m=koukyuu].s .h{font-size:7.4cqw}
 [data-m=koukyuu].t .in{font-family:Mincho;letter-spacing:.14em}[data-m=koukyuu].t .h{--hs:8cqw;font-size:var(--hs);letter-spacing:.24em;font-weight:400}[data-m=koukyuu].t.s .h span{display:inline-block}[data-m=koukyuu].t :is(.d,.b){font-weight:400;font-size:4.9cqw}
-[data-m=koukyuu].m .mv{stroke-dasharray:1;animation:nobi 8s ease-in-out infinite}
+[data-m=koukyuu].m .mv{stroke-dasharray:1;animation:nobi 8s -3.4s ease-in-out infinite}
 @keyframes nobi{0%{stroke-dashoffset:1}45%,94%{stroke-dashoffset:0;opacity:1}99%{stroke-dashoffset:0;opacity:0}100%{stroke-dashoffset:1;opacity:0}}
 
 [data-m=retro]{--oy:-60cqw}
@@ -83,7 +83,7 @@
 [data-m=sukkiri].f .b{border-radius:.8cqw}
 [data-m=sukkiri].s .tx{left:10cqw;top:55cqw;gap:3.4cqw}
 [data-m=sukkiri].t .in{font-family:Kaku}[data-m=sukkiri].t .h{--hs:12cqw;font-size:var(--hs);font-weight:700}[data-m=sukkiri].t :is(.d,.b){font-weight:700}[data-m=sukkiri].t.s .h span{display:inline-block}[data-m=sukkiri].t.s .h{font-size:11cqw}
-[data-m=sukkiri].m .mv{animation:su 5s infinite}
+[data-m=sukkiri].m .mv{animation:su 5s -.7s infinite}
 @keyframes su{0%,6%{transform:translateX(54px);animation-timing-function:cubic-bezier(.2,.8,.2,1)}13%,99.9%{transform:none}100%{transform:translateX(54px)}}
 
 [data-m=kichinto]{--oy:-10cqw}
@@ -114,7 +114,7 @@
 [data-m=wafuu].s .tx{left:47cqw;top:9cqw;width:45cqw;gap:3.4cqw}[data-m=wafuu].s .h span{display:block}[data-m=wafuu].s .d{display:none}
 [data-m=wafuu].t .in{font-family:Mincho}[data-m=wafuu].t .h{--hs:12cqw;font-size:var(--hs);font-weight:700}[data-m=wafuu].t :is(.d,.b){font-weight:700}
 [data-m=wafuu].t.s .tx{writing-mode:vertical-rl;left:auto;right:8cqw;width:auto;gap:4cqw}[data-m=wafuu].t.s .h{letter-spacing:.1em;line-height:1.3}[data-m=wafuu].t.s .l{padding-top:3cqw}[data-m=wafuu].t.s .b{position:absolute;left:0;top:60cqw;padding:3cqw 1.6cqw}
-[data-m=wafuu].m .mv{animation:suto 7s infinite}
+[data-m=wafuu].m .mv{animation:suto 7s -2.1s infinite}
 @keyframes suto{0%{transform:translateX(-66px);animation-timing-function:cubic-bezier(.3,0,.1,1)}30%,94%{transform:none}100%{transform:translateX(-66px)}}
 
 [data-m=wakuwaku].f .b{border-radius:99px}[data-m=wakuwaku]{--oy:-6cqw}
