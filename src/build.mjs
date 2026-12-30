@@ -123,7 +123,7 @@ page('kihon/index.html', 'デザインの8つの基本', '配色、配置、余�
 BASICS.forEach((b, i) => {
   const pv = BASICS[i - 1], nx = BASICS[i + 1];
   page(`kihon/${b.id}.html`, `${b.n}：${b.rule}`, `${b.lead}整える前とあとの見本で、何をなぜ変えたのかを解説します。`, `
-<section class="bhead"><div class="w"><div class="prog" aria-hidden="true">${BASICS.map((_, j) => `<i${j <= i ? ' class="on"' : ''}></i>`).join('')}<span>8つのうち${i + 1}つ目</span></div><h1>${b.n}</h1><p class="rule">${b.rule}</p><p class="lead">${b.lead}</p>
+<section class="bhead"><div class="w"><div class="prog" aria-hidden="true">${BASICS.map((_, j) => `<i${j <= i ? ' class="on"' : ''}></i>`).join('')}</div><h1>${b.n}</h1><p class="rule">${b.rule}</p><p class="lead">${b.lead}</p>
 <div class="ba"><figure><figcaption>整える前</figcaption>${dm(b.bad, `${b.n}を整える前の見本`)}</figure><figure><figcaption>整えたあと</figcaption>${dm(b.good, `${b.n}を整えたあとの見本`)}</figure>${/c2185b|f7dfe8/.test(b.good) ? '<p>ピンクの点線は、説明のための補助線です。</p>' : ''}</div></div></section>
 <section class="pale"><div class="w"><h2>何を変えたか、なぜ変えたか</h2><ul class="pts">${b.pts.map(([a, y]) => `<li><h3>${a}</h3><p>${y}</p></li>`).join('')}</ul>${b.id === 'haishoku' ? SEE : ''}</div></section>
 <section><div class="w"><h2>雰囲気に合わせて、加減する</h2><ul class="use">${b.use.map(([n, id, t]) => `<li><a href="../kotoba/${id}.html">${n}</a><br>${t}。</li>`).join('')}</ul><h2 style="margin-top:56px">頼むときは、こう書く</h2>${copy(b.ask, b.ask.includes('（　') ? NOTE : 'そのまま、人やAIに送れます。')}</div></section>
