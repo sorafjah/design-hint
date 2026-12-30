@@ -5,7 +5,7 @@ const req = createRequire(process.env.NM || import.meta.url); const { loadDefaul
 const ROOT = path.resolve(import.meta.dirname, '..'), URL0 = 'https://sorafjah.github.io/design-hint/', V = Date.now().toString(36);
 const P = loadDefaultJapaneseParser(), W = Object.fromEntries(WORDS.map((w) => [w.id, w]));
 // 文節の切れ目にだけ <wbr> を入れる（CSS の keep-all と組で、言葉の途中の改行を防ぐ）
-const KEEP = ['見た目', '1か所', '立て札', '成り立つ', 'だいだい色', '組み合わせ', ...[1, 2, 3, 4, 5, 6, 7, 8].map((n) => n + 'つ目'), '明るい', 'ちがい', 'まちがい', 'まちがえ', '手がかり', '手がき', '思いうか', '思いどおり', 'にぎやか', 'ななめ', 'しつこく', 'でこぼこ', 'するどい', 'がかって', 'ちょうちん', 'たどたどしい', 'かたよ', '前のめり', '手のひら', 'ときどき', 'すばやく', 'はっきり'], HEAD = ['もよう', 'のびる', 'くすんだ', 'もどる', 'のせる', 'のせる', 'はねる', 'すきとおら', 'かたより', 'すばやく'];
+const KEEP = ['ずれにくく', '急がなく', '見えにくい', '見た目', '1か所', '立て札', '成り立つ', 'だいだい色', '組み合わせ', ...[1, 2, 3, 4, 5, 6, 7, 8].map((n) => n + 'つ目'), '明るい', 'ちがい', 'まちがい', 'まちがえ', '手がかり', '手がき', '思いうか', '思いどおり', 'にぎやか', 'ななめ', 'しつこく', 'でこぼこ', 'するどい', 'がかって', 'ちょうちん', 'たどたどしい', 'かたよ', '前のめり', '手のひら', 'ときどき', 'すばやく', 'はっきり'], HEAD = ['もよう', 'のびる', 'くすんだ', 'もどる', 'のせる', 'のせる', 'はねる', 'すきとおら', 'かたより', 'すばやく'];
 const seg = (s) => {
   if (!/[ぁ-んァ-ヶ一-龠]/.test(s)) return s;
   const cut = new Set(); let n = 0; for (const x of P.parse(s)) { n += x.length; cut.add(n); } cut.delete(s.length);
