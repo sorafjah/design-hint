@@ -2,8 +2,8 @@
 import os,re
 from playwright.sync_api import sync_playwright
 R=os.path.join(os.path.dirname(os.path.abspath(__file__)),'..')
-h=open(R+'/index.html',encoding='utf8').read()
-cards=re.findall(r'<li><a href="kotoba/\w+\.html">(<div class="sp.*?</div></div></div></div>)<b>',h,re.S)
+h=open(R+'/kotoba/index.html',encoding='utf8').read()
+cards=re.findall(r'<li><a href="\w+\.html">(<div class="sp.*?</div></div></div></div>)<b>',h,re.S)
 pick=[cards[i] for i in (0,5,2,11,3,4)]
 ogp=f'''<base href="http://localhost:8123/"><link rel="stylesheet" href="assets/style.css"><style>body{{margin:0;padding:0;width:1200px;height:630px;overflow:hidden;background:#fff}}
 .r{{position:absolute;right:48px;top:39px;display:grid;grid-template-columns:repeat(3,192px);gap:36px 22px}}.r .sp{{box-shadow:0 0 0 1px #b9cbc3}}.r .sp{{height:240px;aspect-ratio:auto}}.r{{row-gap:32px;top:59px}}

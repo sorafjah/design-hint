@@ -31,8 +31,7 @@
     try { st = JSON.parse(localStorage.getItem(K)) || []; } catch {}
     bx.forEach((b) => (b.checked = st.includes(b.id)));
     const up = () => {
-      const on = bx.filter((b) => b.checked).map((b) => b.id), r = bx.length - on.length;
-      $('#n').textContent = r ? `あと${r}個` : '全部、確かめました';
+      const on = bx.filter((b) => b.checked).map((b) => b.id);
       try { localStorage.setItem(K, JSON.stringify(on)); } catch {}
     };
     cl.addEventListener('change', up); up();
@@ -53,11 +52,11 @@
       const col = (w, i) => `<div>${w.card}<div class="nm"><span class="mk ${i ? 'y' : ''}">${i ? 'B' : 'A'}</span>${w.n}</div><p><b>${w.aim}</b></p><p>${df ? df[i] : w.core}</p></div>`;
       cmp.innerHTML = `<div class="vs">${col(a, 0)}${col(b, 1)}</div>`
         + (p ? `<p class="lead"><b>似ているところ</b><br>${p.same}</p><div class="tip"><b>見分け方</b>${p.tip}</div>` : '')
-        + `<h2 style="margin-top:48px">目盛りで<wbr>比べる</h2><p>いちばん<wbr>ちがうのは、<wbr>${top.map((i) => `<b>「${D.d[i][0]}」</b>`).join('と')}<wbr>です。<wbr>ここを<wbr>変えると、<wbr>もう片方の<wbr>雰囲気に<wbr>近づきます。</p><div class="dials">`
-        + D.d.map((d, i) => { const s = a.dial[i] === b.dial[i] ? ' same' : ''; return `<div><b>${d[0]}${top.includes(i) ? '<em>差が大きい</em>' : ''}</b><div class="rail" role="img" aria-label="5段階で、${a.n}は${a.dial[i]}、${b.n}は${b.dial[i]}"><u class="${s}" style="left:${(a.dial[i] - 1) * 25}%">A</u><u class="y${s}" style="left:${(b.dial[i] - 1) * 25}%">B</u></div><div class="ends"><span>${d[1]}</span><span>${d[2]}</span></div></div>`; }).join('')
+        + `<h2 style="margin-top:48px">5段階で<wbr>見比べる</h2><p>ぬった<wbr>マスが<wbr>多いほど、<wbr>右の<wbr>言葉に<wbr>近い<wbr>という<wbr>意味です。<wbr>いちばん<wbr>ちがうのは、<wbr>${top.map((i) => `<b>「${D.d[i][0]}」</b>`).join('と')}<wbr>です。</p><div class="dials">`
+        + D.d.map((d, i) => `<div><b>${d[0]}${top.includes(i) ? '<em>差が大きい</em>' : ''}</b>${[a, b].map((w, j) => `<p class="lv${j ? ' y' : ''}" role="img" aria-label="${w.n}は、5段階で${w.dial[i]}"><span class="mk ${j ? 'y' : ''}">${j ? 'B' : 'A'}</span>${[1, 2, 3, 4, 5].map((n) => `<i${n <= w.dial[i] ? ' class="on"' : ''}></i>`).join('')}</p>`).join('')}<div class="ends"><span>${d[1]}</span><span>${d[2]}</span></div></div>`).join('')
         + `</div><h2 style="margin-top:48px">部品ごとに<wbr>比べる</h2><div class="rows">`
         + D.k.map((k, i) => `<div><h3>${k}</h3><div>${[a, b].map((w, j) => `<p><span class="mk ${j ? 'y' : ''}">${j ? 'B' : 'A'}</span><b>${w.p[i][1]}</b><small>${w.p[i][2]}</small></p>`).join('')}</div></div>`).join('')
-        + `</div><p class="back" style="text-align:left"><a href="kotoba/${A.value}.html">${a.n}の<wbr>作り方と<wbr>依頼文</a><br><a href="kotoba/${B.value}.html">${b.n}の<wbr>作り方と<wbr>依頼文</a></p>`;
+        + `</div><div class="irai">${[[a, A.value, 'A'], [b, B.value, 'B']].map(([w, id, m]) => `<a class="bt o" href="kotoba/${id}.html#irai"><span>${m}：${w.n}の<wbr>依頼文</span></a>`).join('')}</div>`;
       try { history.replaceState(null, '', `?a=${A.value}&b=${B.value}`); } catch {}
     };
     A.addEventListener('change', draw); B.addEventListener('change', draw); draw();
